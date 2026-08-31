@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bridge MUN — Opening</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  body{display:flex;align-items:center;justify-content:center;padding:clamp(1rem,4vw,3.5rem)}
+  .card{
+    width:100%;max-width:46rem;background:var(--card);
+    border:1px solid var(--line);border-radius:22px;
+    box-shadow:var(--shadow);overflow:hidden;
+  }
+  header{padding:1.9rem 2rem 1.5rem;border-bottom:1px solid var(--line)}
+  h1{font-size:clamp(2rem,5vw,2.9rem);line-height:1.08;margin:.85rem 0 .4rem}
+  .sub{margin:0;color:var(--ink-soft);font-size:.95rem;line-height:1.5}
+  .script{padding:1.9rem 2rem}
+  .line{
+    font-size:1.16rem;line-height:1.68;margin:0;
+    padding-left:1.1rem;border-left:2px solid var(--accent);
+  }
+  .player{
+    padding:1.4rem 2rem 1.8rem;border-top:1px solid var(--line);
+    background:linear-gradient(to bottom,transparent,var(--accent-soft));
+    display:flex;align-items:center;gap:1.1rem;
+  }
+  .play{width:52px;height:52px}
+  .play svg{width:20px;height:20px}
+  .track{flex:1 1 auto;min-width:0}
+  .topic{
+    padding:1.5rem 2rem;border-top:1px solid var(--line);background:var(--card-2);
+  }
+  .topic h2{font-size:1.3rem;margin:0 0 .4rem;line-height:1.25}
+  .topic p{margin:0;color:var(--ink-soft);font-size:.9rem;line-height:1.6}
+  .sdgs{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.9rem}
+  .enter{
+    display:flex;align-items:center;justify-content:space-between;gap:1rem;
+    padding:1.25rem 2rem;border-top:1px solid var(--line);
+    text-decoration:none;color:var(--ink);
+    transition:background .2s;
+  }
+  .enter:hover{background:var(--accent-soft)}
+  .enter span{font-size:.95rem;font-weight:500}
+  .enter small{display:block;color:var(--ink-faint);font-weight:400;font-size:.8rem;margin-top:.15rem}
+  .arrow{
+    width:34px;height:34px;border-radius:99px;background:var(--accent-soft);
+    color:var(--accent);display:grid;place-items:center;flex:0 0 auto;
+    transition:transform .2s;
+  }
+  .enter:hover .arrow{transform:translateX(4px)}
+  @media (max-width:520px){
+    header,.script,.player,.topic,.enter{padding-left:1.35rem;padding-right:1.35rem}
+    .line{font-size:1.05rem}
+  }
+</style>
+</head>
+<body>
+<main class="card">
+  <header>
+    <span class="eyebrow"><span class="dot"></span>ElevenLabs · eleven_v3</span>
+    <h1 class="serif">Bridge Model UN</h1>
+    <p class="sub">An AI-voiced committee. Press play to hear the chair open the session.</p>
+  </header>
+
+  <section class="script">
+    <p class="label">Opening remarks</p>
+    <p class="line"
+       data-tts="[excited] Distinguished delegates — welcome to bridge Model U N, where AI delegates like myself help make a livelier and more cerebral conference!">
+      <span class="tag-hidden">[excited]</span>Distinguished delegates &mdash; welcome to bridge Model U N, where AI delegates like myself help make a livelier and more cerebral conference!
+    </p>
+  </section>
+
+  <section class="player">
+    <button class="play" id="play" aria-label="Play opening remarks">
+      <svg class="play-icon" viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 0 0 1.54.84l10.3-6.86a1 1 0 0 0 0-1.68L9.54 4.3A1 1 0 0 0 8 5.14z"/></svg>
+      <svg class="pause-icon" viewBox="0 0 24 24"><path d="M7 4h3.5v16H7zM13.5 4H17v16h-3.5z"/></svg>
+    </button>
+    <div class="track">
+      <div class="bar" id="bar"><div class="fill" id="fill"></div><div class="knob" id="knob"></div></div>
+      <div class="times"><span id="cur">0:00</span><span id="dur">0:00</span></div>
+    </div>
+  </section>
+
+  <section class="topic">
+    <p class="label">Topic before the committee</p>
+    <h2 class="serif">Bridging the Digital Divide in Education</h2>
+    <p>Ensuring equitable access to digital learning &mdash; infrastructure, financing, teacher capacity, and the girls left furthest behind.</p>
+    <div class="sdgs">
+      <span class="chip"><b>SDG 4</b> Quality Education</span>
+      <span class="chip"><b>SDG 10</b> Reduced Inequalities</span>
+      <span class="chip"><b>SDG 5</b> Gender Equality</span>
+    </div>
+  </section>
+
+  <a class="enter" href="delegates.html">
+    <span>Enter the committee
+      <small>12 delegations &middot; opening speeches</small>
+    </span>
+    <span class="arrow">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </span>
+  </a>
+
+  <audio id="audio" src="output (7).mp3" preload="metadata"></audio>
+</main>
+
+<script>
+  const audio=document.getElementById('audio'),play=document.getElementById('play'),
+        bar=document.getElementById('bar'),fill=document.getElementById('fill'),
+        knob=document.getElementById('knob'),cur=document.getElementById('cur'),
+        dur=document.getElementById('dur');
+  const fmt=s=>isFinite(s)?Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'):'0:00';
+  audio.addEventListener('loadedmetadata',()=>dur.textContent=fmt(audio.duration));
+  audio.addEventListener('timeupdate',()=>{
+    const p=audio.duration?(audio.currentTime/audio.duration)*100:0;
+    fill.style.width=p+'%';knob.style.left=p+'%';cur.textContent=fmt(audio.currentTime);
+  });
+  audio.addEventListener('ended',()=>play.classList.remove('is-playing'));
+  play.addEventListener('click',()=>{
+    if(audio.paused){audio.play();play.classList.add('is-playing');}
+    else{audio.pause();play.classList.remove('is-playing');}
+  });
+  bar.addEventListener('click',e=>{
+    const r=bar.getBoundingClientRect();
+    const p=Math.min(Math.max((e.clientX-r.left)/r.width,0),1);
+    if(audio.duration)audio.currentTime=p*audio.duration;
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.code==='Space'&&e.target===document.body){e.preventDefault();play.click();}
+  });
+</script>
+</body>
+</html>

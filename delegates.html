@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bridge MUN — Delegations</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  body{padding:clamp(1rem,4vw,3.5rem)}
+  .wrap{max-width:64rem;margin:0 auto}
+
+  .back{
+    display:inline-flex;align-items:center;gap:.45rem;
+    color:var(--ink-faint);text-decoration:none;font-size:.85rem;
+    margin-bottom:1.6rem;transition:color .2s;
+  }
+  .back:hover{color:var(--accent)}
+
+  .masthead{margin-bottom:2.4rem;max-width:42rem}
+  .masthead h1{font-size:clamp(2.1rem,5.5vw,3.2rem);line-height:1.06;margin:.9rem 0 .55rem}
+  .masthead p{margin:0;color:var(--ink-soft);font-size:1rem;line-height:1.6}
+  .sdgs{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:1.1rem}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(19rem,1fr));gap:1.1rem}
+
+  .delegate{
+    background:var(--card);border:1px solid var(--line);border-radius:18px;
+    box-shadow:var(--shadow-sm);padding:1.4rem 1.4rem 1.15rem;
+    display:flex;flex-direction:column;gap:.85rem;
+    transition:box-shadow .25s ease, border-color .25s ease, transform .25s ease;
+  }
+  .delegate.is-playing{border-color:var(--accent);box-shadow:var(--shadow);transform:translateY(-2px)}
+
+  .top{display:flex;align-items:flex-start;gap:.75rem}
+  .flag{font-size:1.85rem;line-height:1;flex:0 0 auto;margin-top:.05rem}
+  .who{flex:1 1 auto;min-width:0}
+  .who h2{font-size:1.22rem;margin:0 0 .2rem;line-height:1.2}
+  .stance{font-size:.75rem;color:var(--ink-faint)}
+  .voice{color:var(--accent);opacity:.85}
+
+  .speech{
+    margin:0;font-size:.93rem;line-height:1.66;color:var(--ink-soft);
+    padding-left:.95rem;border-left:2px solid var(--line);
+    transition:border-color .25s ease,color .25s ease;
+  }
+  .delegate.is-playing .speech{border-left-color:var(--accent);color:var(--ink)}
+
+  .controls{display:flex;align-items:center;gap:.85rem;margin-top:auto;padding-top:.3rem}
+  .play{width:40px;height:40px}
+  .play svg{width:15px;height:15px}
+  .track{flex:1 1 auto;min-width:0}
+  .times{margin-top:.4rem;font-size:.72rem}
+  .missing{font-size:.75rem;color:var(--ink-faint);font-style:italic}
+
+  footer{margin-top:2.6rem;color:var(--ink-faint);font-size:.8rem;line-height:1.6}
+  @media (max-width:520px){ .grid{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+    Opening
+  </a>
+
+  <div class="masthead">
+    <span class="eyebrow"><span class="dot"></span>General Assembly · Third Committee</span>
+    <h1 class="serif">Bridging the Digital Divide in Education</h1>
+    <p>Twelve delegations open debate on equitable access to digital learning — who pays, who builds, whose data, and which children are still left offline.</p>
+    <div class="sdgs">
+      <span class="chip"><b>SDG 4</b> Quality Education</span>
+      <span class="chip"><b>SDG 10</b> Reduced Inequalities</span>
+      <span class="chip"><b>SDG 5</b> Gender Equality</span>
+    </div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <footer>
+    Speeches are voiced with ElevenLabs <code>eleven_v3</code>. Each card carries a hidden delivery tag in its markup —
+    run <code>generate_audio.py</code> to render the audio into <code>audio/</code>.
+  </footer>
+</div>
+
+<script src="speeches.js"></script>
+<script>
+  const grid = document.getElementById('grid');
+  const fmt = s => isFinite(s) ? Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0') : '0:00';
+  let current = null;   // the only audio allowed to play at a time
+
+  SPEECHES.forEach(d => {
+    const card = document.createElement('article');
+    card.className = 'delegate';
+    card.innerHTML = `
+      <div class="top">
+        <div class="flag">${d.flag}</div>
+        <div class="who">
+          <h2 class="serif">${d.country}</h2>
+          <div class="stance">${d.stance} <span class="voice">· ${d.accent} accent</span></div>
+        </div>
+      </div>
+      <p class="speech" data-tts="${d.tts.replace(/"/g,'&quot;')}">
+        <span class="tag-hidden">${d.tag}</span>${d.text}
+      </p>
+      <div class="controls">
+        <button class="play" aria-label="Play ${d.country}'s opening speech">
+          <svg class="play-icon" viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 0 0 1.54.84l10.3-6.86a1 1 0 0 0 0-1.68L9.54 4.3A1 1 0 0 0 8 5.14z"/></svg>
+          <svg class="pause-icon" viewBox="0 0 24 24"><path d="M7 4h3.5v16H7zM13.5 4H17v16h-3.5z"/></svg>
+        </button>
+        <div class="track">
+          <div class="bar"><div class="fill"></div><div class="knob"></div></div>
+          <div class="times"><span class="cur">0:00</span><span class="dur">0:00</span></div>
+        </div>
+      </div>
+      <audio src="${d.audio}" preload="metadata"></audio>`;
+    grid.appendChild(card);
+
+    const audio = card.querySelector('audio'),
+          btn   = card.querySelector('.play'),
+          bar   = card.querySelector('.bar'),
+          fill  = card.querySelector('.fill'),
+          knob  = card.querySelector('.knob'),
+          cur   = card.querySelector('.cur'),
+          dur   = card.querySelector('.dur'),
+          times = card.querySelector('.times');
+
+    audio.addEventListener('loadedmetadata', () => dur.textContent = fmt(audio.duration));
+
+    // audio not rendered yet — say so instead of failing silently
+    audio.addEventListener('error', () => {
+      btn.disabled = true;
+      times.innerHTML = '<span class="missing">audio not generated yet</span>';
+    });
+
+    audio.addEventListener('timeupdate', () => {
+      const p = audio.duration ? (audio.currentTime/audio.duration)*100 : 0;
+      fill.style.width = p+'%'; knob.style.left = p+'%';
+      cur.textContent = fmt(audio.currentTime);
+    });
+
+    const stop = () => { btn.classList.remove('is-playing'); card.classList.remove('is-playing'); };
+    audio.addEventListener('ended', stop);
+    audio.addEventListener('pause', stop);
+
+    btn.addEventListener('click', () => {
+      if (audio.paused) {
+        if (current && current !== audio) current.pause();
+        current = audio;
+        audio.play();
+        btn.classList.add('is-playing');
+        card.classList.add('is-playing');
+      } else {
+        audio.pause();
+      }
+    });
+
+    bar.addEventListener('click', e => {
+      const r = bar.getBoundingClientRect();
+      const p = Math.min(Math.max((e.clientX - r.left)/r.width, 0), 1);
+      if (audio.duration) audio.currentTime = p * audio.duration;
+    });
+  });
+</script>
+</body>
+</html>
