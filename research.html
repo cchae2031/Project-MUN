@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research Guide — BridgeMUN</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  body{padding:0}
+  .top-nav{
+    display:flex;align-items:center;justify-content:space-between;gap:1rem;
+    padding:1rem 1.6rem;border-bottom:1px solid var(--line);background:var(--card);
+  }
+  .top-nav .logo{display:flex;align-items:center;gap:.5rem;font-weight:600;color:var(--ink);text-decoration:none}
+  .top-nav .logo svg{width:20px;height:20px;color:#c9972e}
+  .top-nav a.ghost{font-size:.82rem;font-weight:600;color:var(--ink-soft);text-decoration:none}
+  .top-nav a.ghost:hover{color:var(--ink)}
+
+  .wrap{max-width:60rem;margin:0 auto;padding:3.5rem 1.6rem 5rem}
+  .wrap > .eyebrow{margin-bottom:1rem}
+  .wrap h1{font-size:clamp(2rem,5vw,2.8rem);margin:0 0 .7rem;line-height:1.1}
+  .wrap > p.lead{color:var(--ink-soft);max-width:38rem;margin:0 0 2.6rem;line-height:1.7}
+
+  .sdg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(13.5rem,1fr));gap:1rem}
+  .sdg-card{
+    display:block;text-decoration:none;color:inherit;
+    background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+    transition:transform .2s,box-shadow .2s;
+  }
+  .sdg-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+  .sdg-card .bar{height:6px}
+  .sdg-card .body{padding:1.1rem 1.2rem}
+  .sdg-card .num{
+    display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;
+    border-radius:8px;color:#fff;font-weight:700;font-size:.8rem;margin-bottom:.6rem;
+  }
+  .sdg-card h3{margin:0 0 .3rem;font-size:.98rem}
+  .sdg-card p{margin:0;color:var(--ink-soft);font-size:.8rem;line-height:1.5}
+</style>
+</head>
+<body>
+
+<nav class="top-nav">
+  <a class="logo" href="welcome.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9.5"/><path d="M5 15c3-6 11-6 14 0" stroke-linecap="round"/><circle cx="5" cy="15" r="1.2" fill="currentColor" stroke="none"/><circle cx="19" cy="15" r="1.2" fill="currentColor" stroke="none"/></svg>
+    BridgeMUN
+  </a>
+  <a class="ghost" href="welcome.html">← Back</a>
+</nav>
+
+<div class="wrap">
+  <span class="eyebrow"><span class="dot"></span>Research Guide</span>
+  <h1 class="serif">The 17 Sustainable Development Goals.</h1>
+  <p class="lead">Every SDG below links to two ready-made conference subtopics, each with the three countries most relevant to debating it. Pick one as the topic for your next forum.</p>
+
+  <div class="sdg-grid" id="sdg-grid"></div>
+</div>
+
+<script src="sdgs-data.js?v=2"></script>
+<script>
+  const grid = document.getElementById('sdg-grid');
+  SDGS.forEach(sdg => {
+    const a = document.createElement('a');
+    a.className = 'sdg-card';
+    a.href = `research-topic.html?sdg=${sdg.num}`;
+    a.innerHTML = `
+      <div class="bar" style="background:${sdg.color}"></div>
+      <div class="body">
+        <span class="num" style="background:${sdg.color}">${sdg.num}</span>
+        <h3>${sdg.title}</h3>
+        <p>${sdg.blurb}</p>
+      </div>`;
+    grid.appendChild(a);
+  });
+</script>
+</body>
+</html>

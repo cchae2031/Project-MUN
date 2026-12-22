@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welcome — BridgeMUN</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  body{padding:0}
+  :root{ --gold:#c9972e; --gold-bright:#e0b354; --gold-soft:rgba(201,151,46,.14); }
+
+  .top-nav{
+    display:flex;align-items:center;justify-content:space-between;gap:1rem;
+    padding:1rem 1.6rem;border-bottom:1px solid var(--line);background:var(--card);
+  }
+  .top-nav .logo{display:flex;align-items:center;gap:.5rem;font-weight:600;color:var(--ink);text-decoration:none}
+  .top-nav .logo svg{width:20px;height:20px;color:var(--gold)}
+  .top-nav .right{display:flex;align-items:center;gap:1.2rem}
+  .top-nav a.ghost{font-size:.82rem;font-weight:600;color:var(--ink-soft);text-decoration:none}
+  .top-nav a.ghost:hover{color:var(--ink)}
+  #signout{font-size:.82rem;font-weight:600;color:var(--ink-soft);background:none;border:none;cursor:pointer}
+  #signout:hover{color:var(--ink)}
+
+  .un-hero{
+    position:relative;min-height:62vh;display:flex;align-items:flex-end;
+    background-size:cover;background-position:center 60%;
+    background-image:
+      linear-gradient(to top, rgba(10,20,35,.82), rgba(10,20,35,.15) 55%, rgba(10,20,35,.05)),
+      url('https://images.unsplash.com/photo-1689859438394-2b59a858e31c?fm=jpg&q=80&w=1920&auto=format&fit=crop');
+  }
+  .un-hero-inner{padding:3.5rem 1.6rem 2.5rem;max-width:64rem;margin:0 auto;width:100%}
+  .un-hero h1{color:#fff;font-size:clamp(2.4rem,6vw,4rem);margin:0 0 .5rem;line-height:1.05}
+  .un-hero p{color:rgba(255,255,255,.85);font-size:1.05rem;margin:0}
+  .un-credit{
+    position:absolute;right:.8rem;bottom:.5rem;font-size:.66rem;color:rgba(255,255,255,.6);
+  }
+  .un-credit a{color:inherit}
+
+  .explainer{padding:4.5rem 1.6rem;max-width:56rem;margin:0 auto}
+  .explainer > .eyebrow{margin-bottom:1rem}
+  .explainer h2{font-size:clamp(1.6rem,3.6vw,2.2rem);margin:0 0 .6rem;line-height:1.2}
+  .explainer > p.lead{color:var(--ink-soft);margin:0 0 2.4rem;max-width:40rem;line-height:1.7}
+
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:1.1rem;margin-bottom:2.6rem}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.3rem}
+  .step .n{
+    width:28px;height:28px;border-radius:99px;background:var(--gold-soft);color:var(--gold);
+    display:grid;place-items:center;font-weight:700;font-size:.85rem;margin-bottom:.8rem;
+  }
+  .step h3{margin:0 0 .4rem;font-size:.98rem}
+  .step p{margin:0;color:var(--ink-soft);font-size:.85rem;line-height:1.6}
+
+  .explainer-cta{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+
+  .research-promo{
+    background:var(--card-2);border:1px solid var(--line);border-radius:16px;
+    padding:1.6rem;margin-top:3rem;display:flex;align-items:center;justify-content:space-between;
+    gap:1rem;flex-wrap:wrap;
+  }
+  .research-promo h3{margin:0 0 .3rem}
+  .research-promo p{margin:0;color:var(--ink-soft);font-size:.88rem}
+</style>
+</head>
+<body>
+
+<nav class="top-nav">
+  <a class="logo" href="welcome.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9.5"/><path d="M5 15c3-6 11-6 14 0" stroke-linecap="round"/><circle cx="5" cy="15" r="1.2" fill="currentColor" stroke="none"/><circle cx="19" cy="15" r="1.2" fill="currentColor" stroke="none"/></svg>
+    BridgeMUN
+  </a>
+  <div class="right">
+    <a class="ghost" href="research.html">Research Guide</a>
+    <button type="button" id="signout">Sign out</button>
+  </div>
+</nav>
+
+<section class="un-hero">
+  <div class="un-hero-inner">
+    <h1 class="serif">Welcome to MUN!</h1>
+    <p>The Palais des Nations, Geneva &mdash; the UN's European headquarters, and where this whole idea started.</p>
+  </div>
+  <div class="un-credit">Photo: Meizhi Lang, via <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash</a></div>
+</section>
+
+<section class="explainer">
+  <span class="eyebrow"><span class="dot"></span>How a Forum Works</span>
+  <h2 class="serif">From blank page to committee in four steps.</h2>
+  <p class="lead">A "forum" is one committee session &mdash; a topic, a roster of countries, a chair, and a scheduled time. Create one, share it, and everyone shows up to the same room.</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="n">1</div>
+      <h3>Create the forum</h3>
+      <p>Pick a topic, a date and time, a chair (human or AI), and the countries in the room &mdash; including your own seat, if you want one.</p>
+    </div>
+    <div class="step">
+      <div class="n">2</div>
+      <h3>Share the link</h3>
+      <p>The forum gives you one shareable link. Whoever opens it is assigned one of the human seats you left open.</p>
+    </div>
+    <div class="step">
+      <div class="n">3</div>
+      <h3>Wait out the countdown</h3>
+      <p>Everyone who has the link sees a live countdown to the exact date and hour you chose.</p>
+    </div>
+    <div class="step">
+      <div class="n">4</div>
+      <h3>Enter the room</h3>
+      <p>When the countdown ends, the room opens &mdash; no cameras, a raise-hand queue, and every AI seat speaking with its own ElevenLabs voice.</p>
+    </div>
+  </div>
+
+  <div class="explainer-cta">
+    <button type="button" class="btn btn-primary" id="create-forum">+ Create Forum</button>
+  </div>
+
+  <div class="research-promo">
+    <div>
+      <h3>Not sure what to debate?</h3>
+      <p>Browse the Research Guide &mdash; all 17 Sustainable Development Goals, each with two ready-made conference topics.</p>
+    </div>
+    <a class="btn" href="research.html">Open Research Guide →</a>
+  </div>
+</section>
+
+<script src="auth.js?v=2"></script>
+<script src="countries.js?v=2"></script>
+<script src="forum.js?v=3"></script>
+<script>
+  const user = Auth.currentUser();
+  if (!user) {
+    window.location.href = 'index.html';
+  }
+
+  document.getElementById('signout').addEventListener('click', () => {
+    Auth.signOut();
+    window.location.href = 'index.html';
+  });
+
+  document.getElementById('create-forum').addEventListener('click', () => {
+    ForumModal.open({ onSave: () => { window.location.href = 'countdown.html'; } });
+  });
+</script>
+</body>
+</html>

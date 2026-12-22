@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research Guide — BridgeMUN</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  body{padding:0}
+  .top-nav{
+    display:flex;align-items:center;justify-content:space-between;gap:1rem;
+    padding:1rem 1.6rem;border-bottom:1px solid var(--line);background:var(--card);
+  }
+  .top-nav .logo{display:flex;align-items:center;gap:.5rem;font-weight:600;color:var(--ink);text-decoration:none}
+  .top-nav .logo svg{width:20px;height:20px;color:#c9972e}
+  .top-nav a.ghost{font-size:.82rem;font-weight:600;color:var(--ink-soft);text-decoration:none}
+  .top-nav a.ghost:hover{color:var(--ink)}
+
+  .sdg-banner{padding:3rem 1.6rem 2.2rem;color:#fff}
+  .sdg-banner .wrap{max-width:52rem;margin:0 auto}
+  .sdg-banner .num{
+    display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;
+    border-radius:10px;background:rgba(255,255,255,.22);font-weight:700;margin-bottom:.9rem;
+  }
+  .sdg-banner h1{margin:0 0 .5rem;font-size:clamp(1.8rem,4.5vw,2.6rem)}
+  .sdg-banner p{margin:0;opacity:.92;max-width:34rem;line-height:1.6}
+
+  .wrap{max-width:52rem;margin:0 auto;padding:3rem 1.6rem 5rem}
+
+  .subtopic{margin-bottom:3rem}
+  .subtopic h2{font-size:1.35rem;margin:0 0 .6rem}
+  .subtopic > p.summary{color:var(--ink-soft);line-height:1.7;margin:0 0 1.4rem;max-width:40rem}
+
+  .case-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem}
+  .case-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.2rem}
+  .case-card .who{display:flex;align-items:center;gap:.5rem;margin-bottom:.5rem;font-weight:600}
+  .case-card .flag{font-size:1.3rem}
+  .case-card p{margin:0;color:var(--ink-soft);font-size:.86rem;line-height:1.6}
+
+  .cta-row{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1rem}
+</style>
+</head>
+<body>
+
+<nav class="top-nav">
+  <a class="logo" href="welcome.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9.5"/><path d="M5 15c3-6 11-6 14 0" stroke-linecap="round"/><circle cx="5" cy="15" r="1.2" fill="currentColor" stroke="none"/><circle cx="19" cy="15" r="1.2" fill="currentColor" stroke="none"/></svg>
+    BridgeMUN
+  </a>
+  <a class="ghost" href="research.html">← All SDGs</a>
+</nav>
+
+<div id="banner-slot"></div>
+<div class="wrap" id="content-slot"></div>
+
+<script src="sdgs-data.js?v=2"></script>
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const num = Number(params.get('sdg'));
+  const sdg = SDGS.find(s => s.num === num);
+
+  if (!sdg) {
+    document.getElementById('content-slot').innerHTML =
+      '<p>That SDG wasn\'t found. <a href="research.html">Back to the Research Guide</a>.</p>';
+  } else {
+    document.title = `SDG ${sdg.num}: ${sdg.title} — BridgeMUN`;
+
+    document.getElementById('banner-slot').innerHTML = `
+      <div class="sdg-banner" style="background:${sdg.color}">
+        <div class="wrap">
+          <span class="num">${sdg.num}</span>
+          <h1 class="serif">${sdg.title}</h1>
+          <p>${sdg.blurb}</p>
+        </div>
+      </div>`;
+
+    document.getElementById('content-slot').innerHTML = sdg.subtopics
+      .map(
+        topic => `
+        <section class="subtopic">
+          <h2 class="serif">${topic.title}</h2>
+          <p class="summary">${topic.summary}</p>
+          <div class="case-grid">
+            ${topic.countries
+              .map(
+                c => `
+              <article class="case-card">
+                <div class="who"><span class="flag">${c.flag}</span> ${c.name}</div>
+                <p>${c.case}</p>
+              </article>`
+              )
+              .join("")}
+          </div>
+        </section>`
+      )
+      .join("") +
+      `<div class="cta-row">
+        <a class="btn btn-primary" href="welcome.html">Create a Forum on this Topic →</a>
+      </div>`;
+  }
+</script>
+</body>
+</html>

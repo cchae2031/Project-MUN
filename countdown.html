@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Countdown — BridgeMUN</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  :root{ --gold:#c9972e; --gold-bright:#e0b354; --gold-soft:rgba(201,151,46,.14); }
+  body{
+    min-height:100vh;display:flex;align-items:center;justify-content:center;padding:clamp(1rem,4vw,3rem);
+    background:
+      radial-gradient(ellipse 60% 45% at 50% 20%, var(--gold-soft), transparent 70%),
+      linear-gradient(170deg, #eaf6ff 0%, #cdeafd 50%, #9ed2f5 100%);
+  }
+  .room-card{
+    width:100%;max-width:36rem;background:var(--card);border:1px solid var(--line);
+    border-radius:20px;box-shadow:var(--shadow);overflow:hidden;
+  }
+  .room-head{padding:1.8rem 2rem 1.4rem;border-bottom:1px solid var(--line);text-align:center}
+  .room-head .eyebrow{margin-bottom:.8rem}
+  .room-head h1{font-size:clamp(1.6rem,4vw,2.1rem);margin:0 0 .4rem}
+  .room-head p{margin:0;color:var(--ink-soft);font-size:.9rem}
+
+  .clock{
+    display:flex;justify-content:center;gap:.9rem;padding:2.2rem 2rem;
+  }
+  .clock .unit{text-align:center}
+  .clock .num{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(2.2rem,6vw,3rem);color:var(--gold);line-height:1;font-variant-numeric:tabular-nums}
+  .clock .lbl{font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint);margin-top:.3rem}
+
+  .room-meta{padding:0 2rem 1.6rem;display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
+
+  .share-box{
+    margin:0 2rem 1.8rem;background:var(--card-2);border:1px solid var(--line);
+    border-radius:12px;padding:1rem 1.2rem;
+  }
+  .share-box label{display:block;font-size:.78rem;font-weight:600;margin-bottom:.5rem}
+  .share-row{display:flex;gap:.5rem}
+  .share-row input{
+    flex:1;font:inherit;font-size:.82rem;color:var(--ink-soft);background:var(--card);
+    border:1px solid var(--line);border-radius:8px;padding:.5rem .7rem;
+  }
+  .share-row button{
+    font:inherit;font-size:.8rem;font-weight:700;color:#2a1d00;background:var(--gold);
+    border:none;border-radius:8px;padding:.5rem .9rem;cursor:pointer;white-space:nowrap;
+  }
+  .share-box .note{margin:.6rem 0 0;font-size:.74rem;color:var(--ink-faint);line-height:1.5}
+
+  .you-badge{
+    margin:0 2rem 1.6rem;background:var(--gold-soft);border:1px solid rgba(201,151,46,.3);
+    border-radius:12px;padding:.9rem 1.1rem;font-size:.86rem;text-align:center;
+  }
+
+  .enter-row{padding:0 2rem 2rem;text-align:center}
+  .enter-room-btn{
+    width:100%;font:inherit;font-size:.95rem;font-weight:700;color:#fff;background:var(--ink-faint);
+    border:none;border-radius:12px;padding:.95rem;cursor:not-allowed;
+  }
+  .enter-room-btn.is-ready{background:var(--gold);color:#2a1d00;cursor:pointer}
+
+  .empty-state{padding:3rem 2rem;text-align:center;color:var(--ink-soft)}
+  .empty-state a{color:var(--accent)}
+</style>
+</head>
+<body>
+
+<div class="room-card" id="room-card">
+  <!-- filled by script -->
+</div>
+
+<script src="auth.js?v=2"></script>
+<script src="countries.js?v=2"></script>
+<script src="forum.js?v=3"></script>
+<script>
+  const card = document.getElementById('room-card');
+  const params = new URLSearchParams(window.location.search);
+  const joining = params.get('join') === '1';
+  const forumIdFromLink = params.get('forum');
+
+  const config = ForumModal.loadSavedConfig();
+
+  function renderEmpty(message) {
+    card.innerHTML = `<div class="empty-state"><p>${message}</p><p><a href="welcome.html">← Back to BridgeMUN</a></p></div>`;
+  }
+
+  if (!config || !config.topic) {
+    renderEmpty("No forum has been created on this device yet.");
+  } else if (joining && forumIdFromLink && config.id !== forumIdFromLink) {
+    renderEmpty(
+      "This link points to a forum that isn't saved on this device. " +
+      "BridgeMUN is currently a single-browser demo — sharing a link to a different " +
+      "computer needs a real backend, which this prototype doesn't have yet."
+    );
+  } else {
+    initRoom();
+  }
+
+  function initRoom() {
+    // --- if this visit came from the shared link, assign (or recall) a human seat ---
+    let myAssignment = null;
+    if (joining) {
+      myAssignment = assignSeat(config);
+    }
+
+    const target = parseTarget(config.date, config.time);
+    const shareUrl = buildShareUrl(config.id);
+
+    card.innerHTML = `
+      <div class="room-head">
+        <span class="eyebrow"><span class="dot"></span>${config.duration} min session &middot; ${config.chair === 'ai' ? 'AI Chair' : 'Human Chair'}</span>
+        <h1 class="serif">${escapeHtml(config.topic)}</h1>
+        <p>${config.subtopic ? escapeHtml(config.subtopic) + ' &middot; ' : ''}${target ? formatWhen(target) : 'Date & time not yet set'}</p>
+      </div>
+
+      <div class="clock" id="clock">
+        <div class="unit"><div class="num" id="c-days">--</div><div class="lbl">Days</div></div>
+        <div class="unit"><div class="num" id="c-hours">--</div><div class="lbl">Hrs</div></div>
+        <div class="unit"><div class="num" id="c-mins">--</div><div class="lbl">Min</div></div>
+        <div class="unit"><div class="num" id="c-secs">--</div><div class="lbl">Sec</div></div>
+      </div>
+
+      <div class="room-meta">
+        <span class="chip"><b>${config.selected.length}</b> countries</span>
+        <span class="chip"><b>${config.selected.filter(c => c.ai).length}</b> AI-voiced</span>
+        <span class="chip"><b>${config.selected.filter(c => !c.ai).length}</b> human seats</span>
+      </div>
+
+      ${myAssignment ? `
+        <div class="you-badge">You've been seated as <b>${myAssignment.flag} ${myAssignment.name}</b>.</div>
+      ` : ''}
+
+      <div class="share-box">
+        <label>Share this forum</label>
+        <div class="share-row">
+          <input type="text" id="share-input" readonly value="${shareUrl}" />
+          <button type="button" id="copy-btn">Copy</button>
+        </div>
+        <p class="note">Whoever opens this link is seated in one of the human delegations &mdash; works on this device/browser today; sharing to a different computer needs a real backend.</p>
+      </div>
+
+      <div class="enter-row">
+        <button type="button" class="enter-room-btn" id="enter-room">Waiting for the scheduled time…</button>
+      </div>
+    `;
+
+    const enterBtn = document.getElementById('enter-room');
+    enterBtn.addEventListener('click', () => {
+      if (enterBtn.classList.contains('is-ready')) window.location.href = 'delegates.html';
+    });
+
+    if (!target) {
+      enterBtn.textContent = 'Enter the Room →';
+      enterBtn.classList.add('is-ready');
+      return;
+    }
+
+    tick();
+    const timer = setInterval(tick, 1000);
+    function tick() {
+      const diff = target.getTime() - Date.now();
+      if (diff <= 0) {
+        clearInterval(timer);
+        document.getElementById('c-days').textContent = '0';
+        document.getElementById('c-hours').textContent = '00';
+        document.getElementById('c-mins').textContent = '00';
+        document.getElementById('c-secs').textContent = '00';
+        enterBtn.textContent = 'Enter the Room →';
+        enterBtn.classList.add('is-ready');
+        return;
+      }
+      const s = Math.floor(diff / 1000);
+      document.getElementById('c-days').textContent = Math.floor(s / 86400);
+      document.getElementById('c-hours').textContent = String(Math.floor((s % 86400) / 3600)).padStart(2, '0');
+      document.getElementById('c-mins').textContent = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
+      document.getElementById('c-secs').textContent = String(s % 60).padStart(2, '0');
+    }
+
+    document.getElementById('copy-btn').addEventListener('click', () => {
+      const input = document.getElementById('share-input');
+      input.select();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(shareUrl).catch(() => document.execCommand('copy'));
+      } else {
+        document.execCommand('copy');
+      }
+      const btn = document.getElementById('copy-btn');
+      const original = btn.textContent;
+      btn.textContent = 'Copied!';
+      setTimeout(() => (btn.textContent = original), 1500);
+    });
+  }
+
+  function parseTarget(date, time) {
+    if (!date) return null;
+    const d = new Date(`${date}T${time || '00:00'}:00`);
+    return isNaN(d.getTime()) ? null : d;
+  }
+
+  function formatWhen(d) {
+    return d.toLocaleString(undefined, { weekday: 'long', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+  }
+
+  function buildShareUrl(id) {
+    const base = window.location.href.split('?')[0];
+    return `${base}?forum=${encodeURIComponent(id)}&join=1`;
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+  }
+
+  // Assigns the visitor (this browser tab session) one of the open human seats,
+  // and remembers the assignment so reloading the same tab keeps the same seat.
+  function assignSeat(config) {
+    let visitorId;
+    try {
+      visitorId = sessionStorage.getItem('bridgemun-visitor-id');
+      if (!visitorId) {
+        visitorId = 'v' + Math.random().toString(36).slice(2, 10);
+        sessionStorage.setItem('bridgemun-visitor-id', visitorId);
+      }
+    } catch {
+      visitorId = 'v' + Math.random().toString(36).slice(2, 10);
+    }
+
+    const claimsKey = `bridgemun-claims-${config.id}`;
+    let claims = {};
+    try { claims = JSON.parse(localStorage.getItem(claimsKey) || '{}'); } catch {}
+
+    if (claims[visitorId]) {
+      return config.selected.find(c => c.slug === claims[visitorId]) || null;
+    }
+
+    const claimedSlugs = new Set(Object.values(claims));
+    const openSeat = config.selected.find(
+      c => !c.ai && c.slug !== config.yourCountry && !claimedSlugs.has(c.slug)
+    );
+    if (!openSeat) return null;
+
+    claims[visitorId] = openSeat.slug;
+    try { localStorage.setItem(claimsKey, JSON.stringify(claims)); } catch {}
+    return openSeat;
+  }
+</script>
+</body>
+</html>
