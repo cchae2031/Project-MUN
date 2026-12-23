@@ -32,43 +32,6 @@
   .ai-badge.human{color:var(--ink-faint);background:var(--line)}
   .pending-note{margin:0;font-size:.85rem;color:var(--ink-faint);font-style:italic}
 
-  /* ---------- meeting room (custom forums) ---------- */
-  .chair-banner{
-    display:flex;align-items:center;gap:.6rem;background:var(--card-2);border:1px solid var(--line);
-    border-radius:12px;padding:.8rem 1.1rem;margin-bottom:1.4rem;font-size:.88rem;
-  }
-  .chair-banner b{color:var(--ink)}
-  .no-camera-note{color:var(--ink-faint);font-size:.78rem;margin-left:auto}
-
-  .meeting-tile{
-    background:var(--card-2);border:1px solid var(--line);border-radius:16px;
-    padding:1.3rem 1rem;display:flex;flex-direction:column;align-items:center;gap:.5rem;text-align:center;
-    transition:border-color .2s,box-shadow .2s;
-  }
-  .meeting-tile.is-you{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
-  .meeting-tile.hand-up{border-color:#e0a63f}
-  .tile-avatar{font-size:2.3rem;line-height:1;width:64px;height:64px;border-radius:99px;background:var(--card);display:grid;place-items:center;border:1px solid var(--line)}
-  .tile-name{font-weight:600;font-size:.92rem}
-  .tile-badge{
-    display:inline-flex;align-items:center;gap:.4rem;font-size:.68rem;font-weight:600;
-    letter-spacing:.03em;text-transform:uppercase;border-radius:99px;padding:.2rem .55rem;
-  }
-  .tile-badge.ai{color:var(--accent);background:var(--accent-soft)}
-  .tile-badge.human{color:var(--ink-faint);background:var(--line)}
-  .tile-badge .wave{display:inline-flex;gap:1px;align-items:flex-end;height:8px}
-  .tile-badge .wave span{width:2px;background:var(--accent);animation:wave 1s ease-in-out infinite}
-  .tile-badge .wave span:nth-child(2){animation-delay:.15s}
-  .tile-badge .wave span:nth-child(3){animation-delay:.3s}
-  @keyframes wave{ 0%,100%{height:3px} 50%{height:8px} }
-  @media (prefers-reduced-motion:reduce){ .tile-badge .wave span{animation:none;height:6px} }
-
-  .raise-hand-btn{
-    margin-top:.3rem;font:inherit;font-size:.78rem;font-weight:600;color:var(--ink-soft);
-    background:var(--card);border:1px solid var(--line);border-radius:99px;padding:.4rem .8rem;cursor:pointer;
-  }
-  .raise-hand-btn:hover{border-color:#e0a63f;color:var(--ink)}
-  .meeting-tile.hand-up .raise-hand-btn{background:#e0a63f;border-color:#e0a63f;color:#2a1d00}
-
   .masthead{margin-bottom:2.4rem;max-width:42rem}
   .masthead h1{font-size:clamp(2.1rem,5.5vw,3.2rem);line-height:1.06;margin:.9rem 0 .55rem}
   .masthead p{margin:0;color:var(--ink-soft);font-size:1rem;line-height:1.6}
@@ -107,10 +70,142 @@
 
   footer{margin-top:2.6rem;color:var(--ink-faint);font-size:.8rem;line-height:1.6}
   @media (max-width:520px){ .grid{grid-template-columns:1fr} }
+
+  /* ================= Conference Motion System ================= */
+  #conf-root{max-width:84rem;margin:0 auto}
+
+  .conf-header{
+    display:flex;align-items:center;gap:1.1rem;flex-wrap:wrap;
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    box-shadow:var(--shadow-sm);padding:1rem 1.3rem;margin-bottom:1rem;
+  }
+  .conf-header .back{flex:0 0 auto}
+  .conf-title-block{flex:1 1 auto;min-width:0}
+  .conf-title-block .t{font-weight:600;font-size:1.05rem}
+  .conf-title-block .s{color:var(--ink-faint);font-size:.8rem}
+  .conf-stage-badge{
+    display:inline-flex;align-items:center;gap:.4rem;font-size:.72rem;font-weight:600;
+    letter-spacing:.04em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);
+    border-radius:99px;padding:.3rem .7rem;white-space:nowrap;
+  }
+  .conf-counts{display:flex;gap:.9rem;font-size:.78rem;color:var(--ink-faint);white-space:nowrap}
+  .conf-counts b{color:var(--ink)}
+
+  .conf-body{display:grid;grid-template-columns:16rem 1fr 19rem;gap:1rem;align-items:start}
+  .conf-center{display:flex;flex-direction:column}
+  .conf-panel{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    box-shadow:var(--shadow-sm);padding:1.1rem;display:flex;flex-direction:column;gap:1rem;
+    max-height:calc(100vh - 11rem);overflow-y:auto;
+  }
+  .conf-panel h3{margin:0;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint)}
+
+  .roster-row{display:flex;align-items:center;gap:.5rem;font-size:.85rem;padding:.3rem 0}
+  .roster-row .fl{font-size:1.1rem}
+  .roster-row .nm{flex:1 1 auto;min-width:0}
+  .roster-row .tag{font-size:.64rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-faint);background:var(--line);border-radius:99px;padding:.12rem .45rem}
+  .roster-row .tag.ai{color:var(--accent);background:var(--accent-soft)}
+  .roster-row.is-you{font-weight:600}
+
+  .placard-list{display:flex;flex-direction:column;gap:.35rem;font-size:.8rem;color:var(--ink-soft)}
+  .placard-list .empty{color:var(--ink-faint);font-style:italic}
+
+  .chat-feed{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-sm);
+    padding:1.1rem 1.2rem;display:flex;flex-direction:column;gap:.7rem;
+    height:calc(100vh - 17rem);min-height:20rem;overflow-y:auto;margin-bottom:.9rem;
+  }
+  .msg{font-size:.88rem;line-height:1.55}
+  .msg .who{font-weight:700;font-size:.78rem;letter-spacing:.02em;display:flex;align-items:center;gap:.4rem;margin-bottom:.1rem}
+  .msg.chair .who{color:var(--accent)}
+  .msg.system{color:var(--ink-faint);font-size:.78rem;font-style:italic}
+  .msg .ai-tag{font-size:.6rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#fff;background:var(--accent);border-radius:4px;padding:.08rem .35rem}
+  .msg .edu{color:var(--ink-faint);font-size:.74rem;font-style:italic;margin-top:.15rem}
+
+  .control-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+  .control-bar button{
+    font:inherit;font-size:.82rem;font-weight:600;color:var(--ink-soft);background:var(--card);
+    border:1px solid var(--line);border-radius:99px;padding:.5rem 1rem;cursor:pointer;transition:all .15s;
+  }
+  .control-bar button:hover:not(:disabled){border-color:var(--accent);color:var(--ink)}
+  .control-bar button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .control-bar button:disabled{opacity:.4;cursor:not-allowed}
+  .control-bar .speech-box{display:flex;gap:.5rem;flex:1 1 100%;margin-top:.3rem}
+  .control-bar .speech-box textarea{flex:1 1 auto;font:inherit;font-size:.85rem;padding:.6rem .8rem;border:1px solid var(--line);border-radius:10px;resize:vertical;min-height:2.4rem}
+  .ai-chair-note{flex:1 1 100%;font-size:.78rem;color:var(--ink-soft);background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:.55rem .8rem}
+  .chair-console{flex:1 1 100%;display:flex;gap:.5rem}
+  .chair-console input{flex:1 1 auto;font:inherit;font-size:.85rem;padding:.55rem .8rem;border:1px solid var(--line);border-radius:10px}
+  .chair-console button{flex:0 0 auto}
+  .placard-row{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+  .placard-row .recognize-btn{font-size:.68rem;font-weight:600;color:var(--accent);background:transparent;border:1px solid var(--accent);border-radius:99px;padding:.15rem .55rem;cursor:pointer}
+  .placard-row .recognize-btn:hover{background:var(--accent);color:#fff}
+
+  .mq-card{border:1px solid var(--line);border-radius:12px;padding:.75rem .85rem;display:flex;flex-direction:column;gap:.3rem;font-size:.8rem}
+  .mq-card .hd{display:flex;justify-content:space-between;gap:.5rem;align-items:baseline}
+  .mq-card .ctry{font-weight:700}
+  .mq-card .status{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--ink-faint);background:var(--line);border-radius:99px;padding:.1rem .5rem}
+  .mq-card .status.passed{color:#1a7a4c;background:rgba(26,122,76,.12)}
+  .mq-card .status.failed{color:#b4383b;background:rgba(180,56,59,.1)}
+  .mq-card .meta{color:var(--ink-faint);font-size:.74rem}
+  .mq-card details{margin-top:.2rem}
+  .mq-card summary{cursor:pointer;font-size:.72rem;color:var(--accent)}
+  .mq-card .why{font-size:.74rem;color:var(--ink-soft);margin-top:.3rem}
+
+  .ai-sugg-card{border:1px dashed var(--accent);background:var(--accent-soft);border-radius:12px;padding:.75rem .85rem;display:flex;flex-direction:column;gap:.4rem;font-size:.8rem}
+  .ai-sugg-card .hd{display:flex;align-items:center;gap:.4rem;font-weight:700}
+  .ai-sugg-card .actions{display:flex;gap:.5rem;margin-top:.2rem}
+  .ai-sugg-card .actions button{font:inherit;font-size:.74rem;font-weight:600;border-radius:99px;padding:.3rem .7rem;border:1px solid var(--line);background:var(--card);cursor:pointer}
+  .ai-sugg-card .actions button.approve{background:var(--accent);border-color:var(--accent);color:#fff}
+
+  .vote-panel{border:1px solid var(--line);border-radius:12px;padding:.85rem;display:flex;flex-direction:column;gap:.5rem;font-size:.82rem}
+  .vote-panel .tally{display:flex;gap:1rem;font-size:.78rem;color:var(--ink-faint)}
+  .vote-panel .buttons{display:flex;gap:.6rem}
+  .vote-panel .buttons button{flex:1 1 auto;font:inherit;font-weight:700;border-radius:10px;padding:.5rem;border:1px solid var(--line);background:var(--card);cursor:pointer}
+  .vote-panel .buttons button.for{color:#1a7a4c;border-color:#1a7a4c}
+  .vote-panel .buttons button.against{color:#b4383b;border-color:#b4383b}
+
+  .caucus-box{border:1px solid var(--line);border-radius:12px;padding:.85rem;display:flex;flex-direction:column;gap:.5rem;font-size:.82rem}
+  .caucus-box .timer{font-size:1.4rem;font-weight:700;font-variant-numeric:tabular-nums}
+  .caucus-box .timer.low{color:#b4383b}
+  .caucus-box .speaker-now{font-weight:600}
+  .caucus-box .requests{font-size:.76rem;color:var(--ink-faint)}
+
+  .edu-note{font-size:.72rem;color:var(--ink-faint);border-top:1px dashed var(--line);padding-top:.5rem}
+
+  .mm-overlay{
+    position:fixed;inset:0;background:rgba(10,12,18,.5);display:flex;align-items:center;justify-content:center;
+    padding:1rem;z-index:50;
+  }
+  .mm-overlay[hidden]{display:none}
+  .mm-modal{background:var(--card);border-radius:18px;box-shadow:var(--shadow);max-width:28rem;width:100%;padding:1.4rem 1.6rem;display:flex;flex-direction:column;gap:1rem;max-height:90vh;overflow-y:auto}
+  .mm-modal h2{margin:0;font-size:1.2rem}
+  .mm-modal .tip{color:var(--ink-faint);font-size:.78rem;margin:0}
+  .mm-field label{font-size:.78rem;font-weight:600;color:var(--ink-soft);display:block;margin-bottom:.3rem}
+  .mm-field{margin-bottom:.9rem}
+  .mm-error{color:#b4383b;font-size:.8rem}
+
+  .demo-panel{
+    background:var(--card-2);border:1px dashed var(--accent);border-radius:14px;padding:1rem;margin-bottom:1rem;
+    display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;
+  }
+  .demo-panel .lbl{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);width:100%}
+  .demo-panel button{font:inherit;font-size:.76rem;font-weight:600;border-radius:99px;padding:.4rem .8rem;border:1px solid var(--line);background:var(--card);cursor:pointer}
+
+  .conf-tabs{display:none;gap:.5rem;margin-bottom:.8rem}
+  .conf-tabs button{flex:1 1 auto;font:inherit;font-size:.78rem;font-weight:600;padding:.5rem;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+  .conf-tabs button.is-active{background:var(--accent);border-color:var(--accent);color:#fff}
+
+  @media (max-width:980px){
+    .conf-body{display:block}
+    .conf-tabs{display:flex}
+    .conf-panel,.conf-center{display:none;margin-bottom:1rem}
+    .conf-panel.is-shown,.conf-center.is-shown{display:flex}
+    .conf-panel{max-height:none}
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="wrap" id="legacy-wrap">
   <div class="top-row">
     <a class="back" href="index.html">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
@@ -138,46 +233,28 @@
   </footer>
 </div>
 
+<div id="conf-root" hidden></div>
+
 <script src="countries.js?v=2"></script>
 <script src="forum.js?v=3"></script>
+<script src="motions.js?v=4"></script>
 <script src="speeches.js"></script>
 <script>
-  const grid = document.getElementById('grid');
-  const fmt = s => isFinite(s) ? Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0') : '0:00';
-  let current = null;   // the only audio allowed to play at a time
+  const params = new URLSearchParams(window.location.search);
+  const isDemo = params.get('demo') === '1';
+  const forumConfig = isDemo ? buildDemoConfig() : ForumModal.loadSavedConfig();
 
-  document.getElementById('forum-settings').addEventListener('click', () => {
-    ForumModal.open({ onSave: () => window.location.reload() });
-  });
-
-  // A saved Forum Details config overrides the default demo masthead + roster.
-  const forumConfig = ForumModal.loadSavedConfig();
-  if (forumConfig) {
-    const mast = document.getElementById('masthead');
-    const dateLabel = forumConfig.date
-      ? new Date(forumConfig.date + 'T00:00:00').toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' })
-      : null;
-    mast.querySelector('.eyebrow').lastChild.textContent =
-      [dateLabel, forumConfig.duration + ' min session'].filter(Boolean).join(' · ');
-    mast.querySelector('h1').textContent = forumConfig.topic;
-    const sub = forumConfig.subtopic ? `Subtopic: ${forumConfig.subtopic}. ` : '';
-    mast.querySelector('p').textContent =
-      `${sub}${forumConfig.selected.length} delegations seated for this session.`;
-    mast.querySelector('.sdgs').remove();
-
-    const banner = document.createElement('div');
-    banner.className = 'chair-banner';
-    banner.innerHTML = `
-      <span>🪑 Chair: <b>${forumConfig.chair === 'ai' ? 'AI Chair (ElevenLabs-voiced)' : 'Human Chair'}</b></span>
-      <span class="no-camera-note">No cameras in this room &mdash; audio and a raised-hand queue only.</span>`;
-    mast.after(banner);
+  function buildDemoConfig() {
+    const humanNames = ["China","France","India","Germany","Brazil","Japan","South Korea","Kenya","United Kingdom"];
+    const aiNames = ["United States","Singapore","United Arab Emirates","Canada","Nigeria","Finland"];
+    const find = n => COUNTRIES.find(c => c.name === n);
+    const selected = humanNames.map(n => ({ ...find(n), ai: false })).concat(aiNames.map(n => ({ ...find(n), ai: true })));
+    return {
+      id: "demo-conference", topic: "Addressing the Use of Artificial Intelligence in Education",
+      subtopic: "SDG 4 — Quality Education", chair: "human", yourCountry: null,
+      duration: 60, selected, demo: true,
+    };
   }
-
-  // Custom forums always start as a blank roster — the pre-written speeches below
-  // are scripted specifically for the default "Digital Divide" demo topic and would
-  // misleadingly be attributed to delegates debating a different subject.
-  const roster = forumConfig ? forumConfig.selected : null;
-  const mySeatSlug = getMySeat(forumConfig);
 
   function getVisitorId() {
     try {
@@ -189,7 +266,7 @@
 
   function getMySeat(config) {
     if (!config) return null;
-    if (config.id) {
+    if (config.id && !config.demo) {
       try {
         const claims = JSON.parse(localStorage.getItem(`bridgemun-claims-${config.id}`) || '{}');
         const vid = getVisitorId();
@@ -199,105 +276,668 @@
     return config.yourCountry || null;
   }
 
-  function renderMeetingTile(country) {
-    const isYou = country.slug === mySeatSlug;
-    const card = document.createElement('article');
-    card.className = 'meeting-tile' + (isYou ? ' is-you' : '');
-    card.innerHTML = `
-      <div class="tile-avatar">${country.flag}</div>
-      <div class="tile-name">${country.name}${isYou ? ' (You)' : ''}</div>
-      ${country.ai
-        ? `<span class="tile-badge ai"><span class="wave"><span></span><span></span><span></span></span> AI voice</span>`
-        : `<span class="tile-badge human">Human</span>`}
-      ${isYou ? `<button type="button" class="raise-hand-btn">✋ Raise Hand</button>` : ''}`;
-    grid.appendChild(card);
+  document.getElementById('forum-settings')?.addEventListener('click', () => {
+    ForumModal.open({ onSave: () => window.location.reload() });
+  });
 
-    if (isYou) {
-      const btn = card.querySelector('.raise-hand-btn');
-      btn.addEventListener('click', () => {
-        const up = card.classList.toggle('hand-up');
-        btn.textContent = up ? '✋ Hand Raised' : '✋ Raise Hand';
+  if (forumConfig) {
+    document.getElementById('legacy-wrap').remove();
+    runConference(forumConfig);
+  } else {
+    runLegacyDemo();
+  }
+
+  // =================================================================
+  // Conference Motion System UI
+  // =================================================================
+  function runConference(config) {
+    const root = document.getElementById('conf-root');
+    root.hidden = false;
+    const visitorId = getVisitorId();
+    const forumId = config.id;
+    let state = MotionEngine.init(forumId, config, visitorId);
+    let spokenCount = state.messages.length; // never read the whole history aloud on load
+    const mySlug = getMySeat(config);
+    const isChair = () => MotionEngine.isChairVisitor(state, visitorId);
+    const isDemoMode = !!config.demo;
+
+    root.innerHTML = `
+      <div class="conf-header">
+        <a class="back" href="index.html">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+          Opening
+        </a>
+        <div class="conf-title-block">
+          <div class="t" id="ch-topic"></div>
+          <div class="s" id="ch-subtopic"></div>
+        </div>
+        <div class="conf-stage-badge" id="ch-stage"></div>
+        <div class="conf-counts" id="ch-counts"></div>
+        <button type="button" class="btn" id="forum-settings-2">⚙ Forum Settings</button>
+      </div>
+
+      <div id="demo-panel"></div>
+
+      <div class="conf-tabs" id="conf-tabs">
+        <button data-tab="left">Delegates</button>
+        <button data-tab="center" class="is-active">Chat</button>
+        <button data-tab="right">Procedure</button>
+      </div>
+
+      <div class="conf-body">
+        <aside class="conf-panel conf-left" id="panel-left"></aside>
+        <main class="conf-center is-shown" id="conf-center">
+          <div class="chat-feed" id="chat-feed"></div>
+          <div class="control-bar" id="control-bar"></div>
+        </main>
+        <aside class="conf-panel conf-right" id="panel-right"></aside>
+      </div>
+
+      <div class="mm-overlay" id="mm-overlay" hidden></div>
+    `;
+
+    document.getElementById('forum-settings-2').addEventListener('click', () => {
+      ForumModal.open({ onSave: () => window.location.reload() });
+    });
+
+    document.getElementById('conf-tabs').addEventListener('click', e => {
+      const btn = e.target.closest('button[data-tab]');
+      if (!btn) return;
+      document.querySelectorAll('#conf-tabs button').forEach(b => b.classList.toggle('is-active', b === btn));
+      document.getElementById('panel-left').classList.toggle('is-shown', btn.dataset.tab === 'left');
+      document.querySelector('.conf-center').classList.toggle('is-shown', btn.dataset.tab === 'center');
+      document.getElementById('panel-right').classList.toggle('is-shown', btn.dataset.tab === 'right');
+    });
+
+    if (isDemoMode) renderDemoPanel();
+
+    // ---- event delegation ----
+    root.addEventListener('click', e => {
+      const btn = e.target.closest('[data-action]');
+      if (!btn) return;
+      const action = btn.dataset.action;
+      let res = { ok: true };
+      state = MotionEngine.load(forumId) || state;
+
+      if (action === 'open-floor') res = MotionEngine.openFloor(state, visitorId);
+      else if (action === 'raise-placard') res = MotionEngine.raisePlacard(state, mySlug, visitorId, mySlug ? [mySlug] : []);
+      else if (action === 'lower-placard') res = MotionEngine.lowerPlacard(state, mySlug);
+      else if (action === 'open-motion-modal') { openMotionModal(btn.dataset.forceType); return; }
+      else if (action === 'close-motion-window') res = MotionEngine.closeMotionWindow(state, visitorId);
+      else if (action === 'begin-voting') res = MotionEngine.beginVoting(state, visitorId);
+      else if (action === 'vote-for') res = MotionEngine.castVote(state, mySlug, 'for');
+      else if (action === 'vote-against') res = MotionEngine.castVote(state, mySlug, 'against');
+      else if (action === 'tally') res = MotionEngine.tally(state, visitorId);
+      else if (action === 'recognize-speaker') res = MotionEngine.recognizeSpeaker(state, visitorId);
+      else if (action === 'choose-speak-first') res = MotionEngine.chooseSpeakOrder(state, 'first');
+      else if (action === 'choose-speak-last') res = MotionEngine.chooseSpeakOrder(state, 'last');
+      else if (action === 'yield-floor') {
+        const ta = document.getElementById('speech-text');
+        res = MotionEngine.endSpeech(state, mySlug, ta ? ta.value.trim() : '');
+      }
+      else if (action === 'yield-floor-chair') {
+        const ta = document.getElementById('speech-text');
+        res = MotionEngine.endSpeech(state, state.caucus.current, ta ? ta.value.trim() : '');
+      }
+      else if (action === 'open-extension-window') res = MotionEngine.openExtensionWindow(state, visitorId);
+      else if (action === 'end-caucus') res = MotionEngine.endCaucus(state, visitorId);
+      else if (action === 'ai-contribution') res = MotionEngine.aiContribution(state);
+      else if (action === 'approve-suggestion') res = MotionEngine.approveAISuggestion(state, btn.dataset.id, mySlug);
+      else if (action === 'dismiss-suggestion') res = MotionEngine.dismissAISuggestionFor(state, btn.dataset.id, mySlug || 'observer');
+      else if (action === 'reject-suggestion') res = MotionEngine.chairRejectSuggestion(state, btn.dataset.id, visitorId);
+      else if (action === 'recognize-specific') res = MotionEngine.recognizeSpecific(state, btn.dataset.slug, visitorId);
+      else if (action === 'toggle-edu') { state.settings.educational = !state.settings.educational; }
+      else if (action === 'toggle-voice') { state.settings.voiceNarration = !state.settings.voiceNarration; }
+      else if (action === 'chair-send') { handleChairSend(); return; }
+      else if (action === 'close-motion-modal') { closeMotionModal(); return; }
+      else if (action === 'submit-motion-modal') { submitMotionFromModal(); return; }
+      else if (action.startsWith('demo-')) { handleDemoAction(action); return; }
+
+      if (!res.ok && res.reason) flashError(res.reason);
+      MotionEngine.save(state);
+      render();
+    });
+
+    MotionEngine.onUpdate(forumId, () => { state = MotionEngine.load(forumId) || state; render(); });
+    // Ticks every second for live timers and passive AI-suggestion generation —
+    // deliberately does NOT call the full render(), so it never wipes out
+    // in-progress input (e.g. someone mid-speech typing into the speech box).
+    // A real engine action always re-renders fully via MotionEngine.onUpdate above.
+    setInterval(() => {
+      state = MotionEngine.load(forumId) || state;
+      // When the chair is configured as AI, it drives procedure on its own —
+      // nobody needs to click through "Open Floor" / "Tally" / etc. for it.
+      if (MotionEngine.autoAdvanceIfAIChair(state)) {
+        MotionEngine.save(state);
+        return; // save() already triggers a full render via the update event
+      }
+      if (state.stage === MotionEngine.STAGES.FLOOR_OPEN && MotionEngine.maybeGenerateAISuggestions(state)) {
+        MotionEngine.save(state);
+        return; // save() already triggers a full render via the update event
+      }
+      tickTimers();
+    }, 1000);
+
+    render();
+
+    function tickTimers() {
+      const stageBadge = document.getElementById('ch-stage');
+      if (stageBadge) stageBadge.textContent = MotionEngine.STAGE_LABEL[state.stage];
+      if (state.motionWindow && !state.motionWindow.closed) {
+        // nothing visual depends on this countdown yet beyond the stage badge
+      }
+      if (state.caucus) {
+        const timerEl = document.querySelector('.caucus-box .timer');
+        if (timerEl) {
+          const remaining = Math.max(0, Math.round((state.caucus.endsAt - Date.now()) / 1000));
+          const mm = String(Math.floor(remaining / 60)).padStart(2, '0'), ss = String(remaining % 60).padStart(2, '0');
+          timerEl.textContent = `${mm}:${ss}`;
+          timerEl.classList.toggle('low', remaining < 60);
+        }
+      }
+    }
+
+    // ---------------------------------------------------------- render
+
+    function flashError(msg) {
+      const bar = document.getElementById('control-bar');
+      let e = document.getElementById('cb-error');
+      if (!e) { e = document.createElement('div'); e.id = 'cb-error'; e.style.cssText = 'flex:1 1 100%;color:#b4383b;font-size:.78rem'; bar.appendChild(e); }
+      e.textContent = msg;
+      setTimeout(() => { if (e) e.textContent = ''; }, 4000);
+    }
+
+    function render() {
+      renderHeader();
+      renderLeft();
+      renderChat();
+      renderControlBar();
+      renderRight();
+      speakNewMessages();
+    }
+
+    // ---- voice narration (Web Speech API — the only real "speaking" a
+    // static site without a backend/LLM can do; there is no ElevenLabs call
+    // here since this chat's text is generated at runtime, not pre-recorded) ----
+    function speakNewMessages() {
+      if (!('speechSynthesis' in window)) { spokenCount = state.messages.length; return; }
+      if (!state.settings.voiceNarration) { spokenCount = state.messages.length; return; }
+      const toSpeak = state.messages.slice(spokenCount).filter(m => m.kind === 'chair' || m.kind === 'delegate');
+      spokenCount = state.messages.length;
+      toSpeak.forEach(m => {
+        const u = new SpeechSynthesisUtterance(m.text);
+        if (m.kind === 'chair') { u.pitch = 0.85; u.rate = 1.0; }
+        else if (m.authorType === 'ai') { u.pitch = 1.15; u.rate = 1.05; }
+        else { u.pitch = 1.0; u.rate = 1.0; }
+        window.speechSynthesis.speak(u);
       });
+    }
+
+    function renderHeader() {
+      document.getElementById('ch-topic').textContent = config.topic;
+      document.getElementById('ch-subtopic').textContent = config.subtopic || '';
+      document.getElementById('ch-stage').textContent = MotionEngine.STAGE_LABEL[state.stage];
+      const humans = MotionEngine.humanSeats(state).length, ais = MotionEngine.aiSeats(state).length;
+      document.getElementById('ch-counts').innerHTML =
+        `<span><b>${state.roster.length}</b> delegates</span><span><b>${humans}</b> human</span><span><b>${ais}</b> AI</span>`;
+    }
+
+    function renderLeft() {
+      const p = document.getElementById('panel-left');
+      const roster = state.roster.map(c => `
+        <div class="roster-row ${c.slug === mySlug ? 'is-you' : ''}">
+          <span class="fl">${c.flag}</span><span class="nm">${c.name}${c.slug === mySlug ? ' (You)' : ''}</span>
+          <span class="tag ${c.ai ? 'ai' : ''}">${c.ai ? 'AI' : 'Human'}</span>
+        </div>`).join('');
+      const inCaucusFloor = state.stage === MotionEngine.STAGES.MODERATED_CAUCUS;
+      const placards = inCaucusFloor ? (state.caucus.requests || []) : state.placards;
+      const canRecognize = inCaucusFloor && isChair() && !state.caucus.current;
+      const placardList = placards.length
+        ? placards.map(p2 => `
+          <div class="placard-row">
+            <span>${MotionEngine.nameOf(state, p2.slug)} — ${MotionEngine.isAI(state, p2.slug) ? 'AI' : 'Human'}</span>
+            ${canRecognize ? `<button type="button" class="recognize-btn" data-action="recognize-specific" data-slug="${p2.slug}">Recognize</button>` : ''}
+          </div>`).join('')
+        : `<div class="empty">No placards raised.</div>`;
+      p.innerHTML = `
+        <div>
+          <h3>Committee</h3>
+          <p style="font-size:.82rem;color:var(--ink-soft);margin:.4rem 0 0">${config.topic}</p>
+          ${config.subtopic ? `<p style="font-size:.76rem;color:var(--ink-faint);margin:.2rem 0 0">${config.subtopic}</p>` : ''}
+          <p style="font-size:.72rem;color:var(--ink-faint);margin:.4rem 0 0">Chair: ${state.chairType === 'ai' ? 'AI Chair' : 'Human Chair'}${isChair() ? ' (you drive the gavel)' : ''}</p>
+        </div>
+        <div><h3>Roster</h3>${roster}</div>
+        <div><h3>Placards Raised</h3><div class="placard-list">${placardList}</div></div>
+        <div>
+          <label style="font-size:.76rem;display:flex;align-items:center;gap:.4rem;cursor:pointer">
+            <input type="checkbox" data-action="toggle-edu" ${state.settings.educational ? 'checked' : ''}> Educational captions
+          </label>
+          <label style="font-size:.76rem;display:flex;align-items:center;gap:.4rem;cursor:pointer;margin-top:.3rem">
+            <input type="checkbox" data-action="toggle-voice" ${state.settings.voiceNarration ? 'checked' : ''}> 🔊 Voice narration
+          </label>
+        </div>
+      `;
+    }
+
+    function renderChat() {
+      const feed = document.getElementById('chat-feed');
+      const wasAtBottom = feed.scrollTop + feed.clientHeight >= feed.scrollHeight - 30;
+      feed.innerHTML = state.messages.map(m => {
+        if (m.kind === 'system') return `<div class="msg system">${m.text}</div>`;
+        const who = m.kind === 'chair' ? 'Chair' : `${m.authorName} — ${m.authorType === 'ai' ? 'AI Delegate' : 'Human Delegate'}`;
+        const aiTag = m.authorType === 'ai' ? `<span class="ai-tag">AI</span>` : '';
+        return `<div class="msg ${m.kind}"><div class="who">${who}${aiTag}</div>${m.text}</div>`;
+      }).join('');
+      if (wasAtBottom) feed.scrollTop = feed.scrollHeight;
+    }
+
+    function renderControlBar() {
+      const bar = document.getElementById('control-bar');
+      const buttons = [];
+      const S = MotionEngine.STAGES;
+      // When chairType is 'ai', the AI chair drives procedure on its own (see
+      // autoAdvanceIfAIChair in motions.js) — manual chair buttons are hidden
+      // so nobody has to click them, and an indicator explains why.
+      const isHumanChair = isChair() && state.chairType === 'human';
+
+      if (isHumanChair && state.stage === S.GENERAL_DEBATE)
+        buttons.push(btn('open-floor', 'Open Floor for Motions', true));
+
+      if (state.stage === S.FLOOR_OPEN) {
+        const raised = mySlug && state.placards.some(p => p.slug === mySlug);
+        if (mySlug) buttons.push(btn(raised ? 'lower-placard' : 'raise-placard', raised ? 'Lower Placard' : 'Raise Placard', true));
+        else buttons.push(btn('raise-placard', 'Raise Placard', false, 'You are chairing or observing — only seated delegates hold placards.'));
+        const canSubmit = !!mySlug && !state.motionWindow.closed;
+        buttons.push(btn('open-motion-modal', 'Submit Motion', canSubmit, canSubmit ? '' : (mySlug ? 'The floor is currently closed for motions.' : 'Only seated delegates may submit motions.')));
+        if (isHumanChair) buttons.push(btn('close-motion-window', 'Close Motion Window', true));
+      }
+
+      if (state.stage === S.MOTION_REVIEW && isHumanChair)
+        buttons.push(btn('begin-voting', 'Begin Voting', true));
+
+      if (state.stage === S.PROCEDURAL_VOTING && state.currentVote) {
+        if (mySlug && !MotionEngine.isAI(state, mySlug) && !state.currentVote.votes[mySlug]) {
+          buttons.push(btn('vote-for', 'Vote: In Favor', true));
+          buttons.push(btn('vote-against', 'Vote: Against', true));
+        }
+        if (isHumanChair) buttons.push(btn('tally', 'Close Voting & Announce', true));
+      }
+
+      if (state.stage === S.MODERATED_CAUCUS) {
+        if (state.caucus.proposerChoicePending && (mySlug === state.caucus.proposerSlug || isChair())) {
+          const onBehalf = mySlug !== state.caucus.proposerSlug;
+          buttons.push(btn('choose-speak-first', onBehalf ? `Chair: ${MotionEngine.nameOf(state, state.caucus.proposerSlug)} Speaks First` : 'Speak First', true));
+          buttons.push(btn('choose-speak-last', onBehalf ? `Chair: ${MotionEngine.nameOf(state, state.caucus.proposerSlug)} Speaks Last` : 'Speak Last', true));
+        } else {
+          const raised = mySlug && (state.caucus.requests || []).some(r => r.slug === mySlug);
+          if (mySlug && mySlug !== state.caucus.current)
+            buttons.push(btn(raised ? 'lower-placard' : 'raise-placard', raised ? 'Lower Placard' : 'Request to Speak', true));
+          if (isHumanChair) buttons.push(btn('recognize-speaker', 'Recognize Next Speaker', !state.caucus.current));
+          if (mySlug && mySlug === state.caucus.current) {
+            buttons.push(`<div class="speech-box"><textarea id="speech-text" placeholder="Type your speech…"></textarea></div>`);
+            buttons.push(btn('yield-floor', 'Deliver Speech / Yield Floor', true));
+          } else if (isChair() && state.caucus.current && mySlug !== state.caucus.current) {
+            // Recovery path (spec §31): if the recognized human delegate's seat isn't
+            // controlled by anyone present (demo mode, or a no-show in a real session),
+            // the chair can enter their speech on their behalf rather than stall the room.
+            buttons.push(`<div class="speech-box"><textarea id="speech-text" placeholder="Enter ${MotionEngine.nameOf(state, state.caucus.current)}'s speech on their behalf…"></textarea></div>`);
+            buttons.push(btn('yield-floor-chair', `Chair: Submit ${MotionEngine.nameOf(state, state.caucus.current)}'s Speech`, true));
+          }
+          if (isHumanChair) {
+            buttons.push(btn('open-extension-window', 'Request Extension Window', !state.caucus.extended));
+            buttons.push(btn('end-caucus', 'End Caucus', true));
+          }
+        }
+      }
+
+      if (state.stage === S.UNMODERATED_CAUCUS && isChair()) {
+        buttons.push(btn('ai-contribution', 'Prompt an AI Contribution', true));
+        if (isHumanChair) buttons.push(btn('end-caucus', 'End Caucus', true));
+      }
+
+      if (state.stage === S.EXTENSION_WINDOW) {
+        const canSubmit = !!mySlug;
+        buttons.push(btn('open-motion-modal', 'Submit Extension Motion', canSubmit, canSubmit ? '' : 'Only seated delegates may submit motions.', 'EXTEND_CAUCUS'));
+      }
+
+      if (!buttons.length) buttons.push(`<span style="font-size:.8rem;color:var(--ink-faint);font-style:italic">No procedural actions available right now.</span>`);
+
+      let prefix = '';
+      if (state.chairType === 'ai' && isChair()) {
+        prefix += `<div class="ai-chair-note">🤖 The AI Chair is running this conference automatically — opening the floor, closing motion windows, tallying votes, and recognizing speakers on its own. No clicking required.</div>`;
+      }
+      if (isHumanChair) {
+        prefix += `
+          <div class="chair-console">
+            <input type="text" id="chair-input" placeholder='Type a command ("open the floor", "recognize France", "tally") or just speak as chair…'>
+            <button type="button" data-action="chair-send">Send</button>
+          </div>`;
+      }
+
+      bar.innerHTML = prefix + buttons.join('');
+
+      const chairInput = document.getElementById('chair-input');
+      if (chairInput) chairInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') { e.preventDefault(); handleChairSend(); }
+      });
+
+      function btn(action, label, enabled, title, forceType) {
+        if (action === 'open-motion-modal' && forceType) return `<button type="button" data-action="${action}" data-force-type="${forceType}" ${enabled ? '' : 'disabled'} title="${title || ''}">${label}</button>`;
+        return `<button type="button" data-action="${action}" ${enabled ? '' : 'disabled'} title="${title || ''}">${label}</button>`;
+      }
+    }
+
+    function handleChairSend() {
+      const inp = document.getElementById('chair-input');
+      const text = inp ? inp.value.trim() : '';
+      if (!text) return;
+      state = MotionEngine.load(forumId) || state;
+      const cmd = MotionEngine.parseCommand(state, text);
+      let res;
+      if (!cmd) res = MotionEngine.chairSay(state, text);
+      else if (cmd.action === 'error') res = { ok: false, reason: cmd.reason };
+      else if (cmd.action === 'openFloor') res = MotionEngine.openFloor(state, visitorId);
+      else if (cmd.action === 'closeMotionWindow') res = MotionEngine.closeMotionWindow(state, visitorId);
+      else if (cmd.action === 'beginVoting') res = MotionEngine.beginVoting(state, visitorId);
+      else if (cmd.action === 'tally') res = MotionEngine.tally(state, visitorId);
+      else if (cmd.action === 'endCaucus') res = MotionEngine.endCaucus(state, visitorId);
+      else if (cmd.action === 'openExtensionWindow') res = MotionEngine.openExtensionWindow(state, visitorId);
+      else if (cmd.action === 'recognizeSpeaker') res = MotionEngine.recognizeSpeaker(state, visitorId);
+      else if (cmd.action === 'recognizeSpecific') res = MotionEngine.recognizeSpecific(state, cmd.slug, visitorId);
+      else if (cmd.action === 'approveSuggestion') {
+        const s = state.aiSuggestions.find(x => x.submittedBySlug === cmd.slug && x.humanApprovalStatus === 'Pending Human Approval');
+        res = s ? MotionEngine.approveAISuggestion(state, s.id, mySlug || 'Chair') : { ok: false, reason: 'No pending suggestion from that delegate.' };
+      }
+      else if (cmd.action === 'rejectSuggestion') {
+        const s = state.aiSuggestions.find(x => x.submittedBySlug === cmd.slug && x.humanApprovalStatus === 'Pending Human Approval');
+        res = s ? MotionEngine.chairRejectSuggestion(state, s.id, visitorId) : { ok: false, reason: 'No pending suggestion from that delegate.' };
+      }
+      else res = { ok: true };
+      if (!res.ok && res.reason) flashError(res.reason);
+      MotionEngine.save(state);
+      if (inp) inp.value = '';
+      render();
+    }
+
+    function renderRight() {
+      const p = document.getElementById('panel-right');
+      let html = '';
+
+      const queue = state.motionQueue.filter(m => ['Accepted','Queued','Currently Voting','Passed','Failed','Not Considered'].includes(m.status));
+      if (queue.length) {
+        html += `<div><h3>Motion Queue</h3>` + queue.sort((a,b)=>(a.priorityOrder||99)-(b.priorityOrder||99)).map(m => `
+          <div class="mq-card">
+            <div class="hd"><span class="ctry">${m.submittedByName}${m.delegateType==='ai'?' (AI)':''}</span><span class="status ${m.status==='Passed'?'passed':m.status==='Failed'?'failed':''}">${m.status}</span></div>
+            <div class="meta">${MotionEngine.MOTION_TYPES[m.type].label}${m.topic ? ' · ' + m.topic : m.purpose ? ' · ' + m.purpose : ''}</div>
+            ${m.priorityReason ? `<details><summary>Why this order?</summary><div class="why">${m.priorityReason}</div></details>` : ''}
+          </div>`).join('') + `</div>`;
+      }
+
+      const visible = state.aiSuggestions.filter(s => s.humanApprovalStatus === 'Pending Human Approval' && !s.dismissedBy.includes(mySlug || 'observer'));
+      if (visible.length && mySlug && !MotionEngine.isAI(state, mySlug)) {
+        html += `<div><h3>AI Motion Suggestions</h3>` + visible.map(s => `
+          <div class="ai-sugg-card">
+            <div class="hd"><span class="ai-tag" style="background:var(--accent);color:#fff;font-size:.6rem;border-radius:4px;padding:.1rem .35rem">AI</span> ${s.submittedByName}</div>
+            <div>${MotionEngine.MOTION_TYPES[s.type].label} — ${s.topic}</div>
+            <div style="color:var(--ink-faint);font-size:.74rem">${s.reason}</div>
+            <div class="actions">
+              <button class="approve" data-action="approve-suggestion" data-id="${s.id}">Approve</button>
+              <button data-action="dismiss-suggestion" data-id="${s.id}">Dismiss for me</button>
+              ${isChair() ? `<button data-action="reject-suggestion" data-id="${s.id}">Chair: Reject</button>` : ''}
+            </div>
+          </div>`).join('') + `</div>`;
+      }
+
+      if (state.stage === MotionEngine.STAGES.PROCEDURAL_VOTING && state.currentVote) {
+        const motion = state.motionQueue.find(m => m.id === state.currentVote.motionId);
+        const votesFor = Object.values(state.currentVote.votes).filter(v=>v==='for').length;
+        const votesAgainst = Object.values(state.currentVote.votes).filter(v=>v==='against').length;
+        const required = MotionEngine.votingThreshold(state.roster.length, motion.type);
+        html += `<div><h3>Voting</h3>
+          <div class="vote-panel">
+            <div><b>${motion.submittedByName}</b> — ${MotionEngine.MOTION_TYPES[motion.type].label}</div>
+            <div class="tally">In favor: <b>${votesFor}</b> · Against: <b>${votesAgainst}</b> · Needed: <b>${required}</b> of ${state.roster.length}</div>
+            ${state.settings.humanMajoritySafeguard ? `<div style="font-size:.72rem;color:var(--ink-faint)">Safeguard: this motion must also pass a majority among Human Delegates alone, so AI votes cannot decide it by themselves.</div>` : ''}
+          </div>
+        </div>`;
+      }
+
+      if (state.caucus) {
+        const remaining = Math.max(0, Math.round((state.caucus.endsAt - Date.now()) / 1000));
+        const mm = String(Math.floor(remaining/60)).padStart(2,'0'), ss = String(remaining%60).padStart(2,'0');
+        html += `<div><h3>${MotionEngine.STAGE_LABEL[state.caucus.type]}</h3>
+          <div class="caucus-box">
+            <div>Topic: ${state.caucus.topic}</div>
+            ${state.caucus.speakSec ? `<div>Individual speaking time: ${state.caucus.speakSec}s</div>` : ''}
+            <div class="timer ${remaining<60?'low':''}">${mm}:${ss}</div>
+            ${state.caucus.current ? `<div class="speaker-now">Current speaker: ${MotionEngine.nameOf(state, state.caucus.current)}</div>` : '<div class="requests">No one currently has the floor.</div>'}
+            ${state.caucus.requests && state.caucus.requests.length ? `<div class="requests">Waiting to speak: ${state.caucus.requests.map(r=>MotionEngine.nameOf(state,r.slug)).join(', ')}</div>` : ''}
+          </div>
+        </div>`;
+      }
+
+      if (state.settings.educational) {
+        html += `<div class="edu-note">💡 Educational mode is on — the chat explains each procedural step in plain language. Toggle it off in the left panel once you're comfortable with MUN procedure.</div>`;
+      }
+
+      p.innerHTML = html || `<div style="font-size:.8rem;color:var(--ink-faint);font-style:italic">Nothing to review yet.</div>`;
+    }
+
+    // ------------------------------------------------------- motion modal
+
+    let modalType = 'MODERATED_CAUCUS';
+
+    function openMotionModal(forceType) {
+      modalType = forceType || 'MODERATED_CAUCUS';
+      document.getElementById('mm-overlay').hidden = false;
+      renderMotionModal();
+    }
+    function closeMotionModal() { document.getElementById('mm-overlay').hidden = true; }
+
+    function renderMotionModal() {
+      const el = document.getElementById('mm-overlay');
+      const inExtension = state.stage === MotionEngine.STAGES.EXTENSION_WINDOW;
+      const typeOptions = inExtension
+        ? `<option value="EXTEND_CAUCUS">Extend Caucus</option>`
+        : Object.values(MotionEngine.MOTION_TYPES).filter(t => t.key !== 'EXTEND_CAUCUS').map(t => `<option value="${t.key}">${t.label}</option>`).join('');
+      el.innerHTML = `
+        <div class="mm-modal">
+          <h2>Submit Motion</h2>
+          <p class="tip">Submitting as <b>${MotionEngine.nameOf(state, mySlug)}</b> — Human Delegate.</p>
+          <div class="mm-field"><label>Motion Type</label>
+            <select id="mm-type" class="fm-select">${typeOptions}</select>
+            <p class="tip" id="mm-type-tip"></p>
+          </div>
+          <div id="mm-fields"></div>
+          <div class="mm-error" id="mm-error"></div>
+          <div style="display:flex;gap:.6rem;justify-content:flex-end">
+            <button type="button" class="btn" data-action="close-motion-modal">Cancel</button>
+            <button type="button" class="btn btn-primary" data-action="submit-motion-modal">Submit Motion</button>
+          </div>
+        </div>`;
+      document.getElementById('mm-type').value = modalType;
+      document.getElementById('mm-type').addEventListener('change', e => { modalType = e.target.value; renderFields(); });
+      renderFields();
+
+      function renderFields() {
+        document.getElementById('mm-type-tip').textContent = MotionEngine.MOTION_TYPES[modalType].tooltip;
+        const f = document.getElementById('mm-fields');
+        if (modalType === 'MODERATED_CAUCUS') {
+          f.innerHTML = `
+            <div class="mm-field"><label>Caucus Topic</label><input id="mm-topic" class="fm-input" type="text" placeholder="e.g. preparing students for an AI-driven workforce"></div>
+            <div class="mm-field"><label>Total Duration (minutes, 1–30)</label><input id="mm-total" class="fm-input" type="number" min="1" max="30" value="10"></div>
+            <div class="mm-field"><label>Individual Speaking Time (seconds, 15–300)</label><input id="mm-speak" class="fm-input" type="number" min="15" max="300" value="60"></div>`;
+        } else if (modalType === 'UNMODERATED_CAUCUS') {
+          f.innerHTML = `
+            <div class="mm-field"><label>Total Duration (minutes, 3–20)</label><input id="mm-total" class="fm-input" type="number" min="3" max="20" value="10"></div>
+            <div class="mm-field"><label>Purpose</label><input id="mm-purpose" class="fm-input" type="text" placeholder="e.g. discussing potential solutions and drafting working papers"></div>`;
+        } else if (modalType === 'EXTEND_CAUCUS') {
+          f.innerHTML = `<div class="mm-field"><label>Additional Duration (minutes)</label><input id="mm-extra" class="fm-input" type="number" min="1" value="5"></div>`;
+        } else if (modalType === 'CLOSE_DEBATE') {
+          f.innerHTML = `<div class="mm-field"><label>Reason for Closing Debate</label><input id="mm-reason" class="fm-input" type="text" placeholder="e.g. sufficient debate has occurred"></div>`;
+        }
+      }
+    }
+
+    function submitMotionFromModal() {
+      const input = { type: modalType };
+      if (modalType === 'MODERATED_CAUCUS') {
+        input.topic = document.getElementById('mm-topic').value.trim();
+        input.totalSec = Number(document.getElementById('mm-total').value) * 60;
+        input.speakSec = Number(document.getElementById('mm-speak').value);
+      } else if (modalType === 'UNMODERATED_CAUCUS') {
+        input.totalSec = Number(document.getElementById('mm-total').value) * 60;
+        input.purpose = document.getElementById('mm-purpose').value.trim();
+      } else if (modalType === 'EXTEND_CAUCUS') {
+        input.extraSec = Number(document.getElementById('mm-extra').value) * 60;
+      } else if (modalType === 'CLOSE_DEBATE') {
+        input.reason = document.getElementById('mm-reason').value.trim();
+      }
+      const res = MotionEngine.submitMotion(state, input, mySlug, 'human');
+      if (!res.ok) { document.getElementById('mm-error').textContent = res.reason; return; }
+      MotionEngine.save(state);
+      closeMotionModal();
+      render();
+    }
+
+    // -------------------------------------------------------------- demo
+
+    function renderDemoPanel() {
+      document.getElementById('demo-panel').innerHTML = `
+        <div class="demo-panel">
+          <span class="lbl">Demonstration Mode — these buttons call the real Motion System, not a mockup</span>
+          <button data-action="demo-open-floor">Open Floor</button>
+          <button data-action="demo-load-motions">Load Example Motions (China + France)</button>
+          <button data-action="demo-ai-suggest">Generate AI Suggestion (USA)</button>
+          <button data-action="demo-approve">Approve AI Suggestion</button>
+          <button data-action="demo-close-window">Close Window / Show Priority</button>
+          <button data-action="demo-vote-open">Begin Voting on Top Motion</button>
+          <button data-action="demo-vote-cast">Cast Scripted Vote Tally</button>
+          <button data-action="demo-tally">Tally & Announce</button>
+          <button data-action="demo-raise-placards">Raise Placards (China, Germany, USA, Singapore)</button>
+          <button data-action="demo-recognize">Recognize Next Speaker</button>
+          <button data-action="demo-end-caucus">End Caucus</button>
+          <button data-action="demo-reset">Reset Demo</button>
+        </div>`;
+    }
+
+    function handleDemoAction(action) {
+      state = MotionEngine.load(forumId) || state;
+      if (action === 'demo-open-floor') MotionEngine.openFloor(state, visitorId);
+      else if (action === 'demo-load-motions') {
+        MotionEngine.submitMotion(state, { type: 'MODERATED_CAUCUS', topic: 'expanding access to AI in education', totalSec: 600, speakSec: 60 }, 'china', 'human');
+        MotionEngine.submitMotion(state, { type: 'MODERATED_CAUCUS', topic: 'establishing regulations for AI use in schools', totalSec: 540, speakSec: 90 }, 'france', 'human');
+      }
+      else if (action === 'demo-ai-suggest') {
+        state.motionWindow.openedAt -= state.settings.aiHumanFirstSec * 1000 + 1000;
+        MotionEngine.maybeGenerateAISuggestions(state);
+      }
+      else if (action === 'demo-approve') {
+        const s = state.aiSuggestions.find(s2 => s2.humanApprovalStatus === 'Pending Human Approval');
+        if (s) MotionEngine.approveAISuggestion(state, s.id, 'india');
+      }
+      else if (action === 'demo-close-window') MotionEngine.closeMotionWindow(state, visitorId);
+      else if (action === 'demo-vote-open') MotionEngine.beginVoting(state, visitorId);
+      else if (action === 'demo-vote-cast') {
+        if (state.currentVote) {
+          // Scripted demonstration tallies loosely following the assignment's example
+          // sequence (first two motions fail, the third passes) — still run through the
+          // real threshold/majority code in tally(), never a hardcoded pass/fail.
+          const resolvedThisRound = state.motionQueue.filter(m => m.status === 'Passed' || m.status === 'Failed').length;
+          const humans = MotionEngine.humanSeats(state).map(c => c.slug);
+          const forCount = resolvedThisRound === 0 ? 3 : resolvedThisRound === 1 ? 4 : 8;
+          humans.forEach((s, i) => { state.currentVote.votes[s] = i < forCount ? 'for' : 'against'; });
+        }
+      }
+      else if (action === 'demo-tally') MotionEngine.tally(state, visitorId);
+      else if (action === 'demo-raise-placards') {
+        if (state.caucus) ['china', 'germany', 'united-states', 'singapore'].forEach(s => MotionEngine.raisePlacard(state, s, visitorId, [s]));
+        else ['china', 'germany'].forEach(s => MotionEngine.raisePlacard(state, s, visitorId, [s]));
+      }
+      else if (action === 'demo-recognize') MotionEngine.recognizeSpeaker(state, visitorId);
+      else if (action === 'demo-end-caucus') MotionEngine.endCaucus(state, visitorId);
+      else if (action === 'demo-reset') { localStorage.removeItem('bridgemun-conf-' + forumId); state = MotionEngine.init(forumId, config, visitorId); }
+      MotionEngine.save(state);
+      render();
     }
   }
 
-  (roster || SPEECHES).forEach(entry => {
-    if (roster) {
-      renderMeetingTile(entry);
-      return;
-    }
-    const d = entry;
-    const card = document.createElement('article');
-    card.className = 'delegate';
-    card.innerHTML = `
-      <div class="top">
-        <div class="flag">${d.flag}</div>
-        <div class="who">
-          <h2 class="serif">${d.country}</h2>
-          <div class="stance">${d.stance} <span class="voice">· ${d.accent} accent</span></div>
+  // =================================================================
+  // Legacy hardcoded 12-country demo (unchanged)
+  // =================================================================
+  function runLegacyDemo() {
+    const grid = document.getElementById('grid');
+    const fmt = s => isFinite(s) ? Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0') : '0:00';
+    let current = null;
+
+    SPEECHES.forEach(entry => {
+      const d = entry;
+      const card = document.createElement('article');
+      card.className = 'delegate';
+      card.innerHTML = `
+        <div class="top">
+          <div class="flag">${d.flag}</div>
+          <div class="who">
+            <h2 class="serif">${d.country}</h2>
+            <div class="stance">${d.stance} <span class="voice">· ${d.accent} accent</span></div>
+          </div>
         </div>
-      </div>
-      <p class="speech" data-tts="${d.tts.replace(/"/g,'&quot;')}">
-        <span class="tag-hidden">${d.tag}</span>${d.text}
-      </p>
-      <div class="controls">
-        <button class="play" aria-label="Play ${d.country}'s opening speech">
-          <svg class="play-icon" viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 0 0 1.54.84l10.3-6.86a1 1 0 0 0 0-1.68L9.54 4.3A1 1 0 0 0 8 5.14z"/></svg>
-          <svg class="pause-icon" viewBox="0 0 24 24"><path d="M7 4h3.5v16H7zM13.5 4H17v16h-3.5z"/></svg>
-        </button>
-        <div class="track">
-          <div class="bar"><div class="fill"></div><div class="knob"></div></div>
-          <div class="times"><span class="cur">0:00</span><span class="dur">0:00</span></div>
+        <p class="speech" data-tts="${d.tts.replace(/"/g,'&quot;')}">
+          <span class="tag-hidden">${d.tag}</span>${d.text}
+        </p>
+        <div class="controls">
+          <button class="play" aria-label="Play ${d.country}'s opening speech">
+            <svg class="play-icon" viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 0 0 1.54.84l10.3-6.86a1 1 0 0 0 0-1.68L9.54 4.3A1 1 0 0 0 8 5.14z"/></svg>
+            <svg class="pause-icon" viewBox="0 0 24 24"><path d="M7 4h3.5v16H7zM13.5 4H17v16h-3.5z"/></svg>
+          </button>
+          <div class="track">
+            <div class="bar"><div class="fill"></div><div class="knob"></div></div>
+            <div class="times"><span class="cur">0:00</span><span class="dur">0:00</span></div>
+          </div>
         </div>
-      </div>
-      <audio src="${d.audio}" preload="metadata"></audio>`;
-    grid.appendChild(card);
+        <audio src="${d.audio}" preload="metadata"></audio>`;
+      grid.appendChild(card);
 
-    const audio = card.querySelector('audio'),
-          btn   = card.querySelector('.play'),
-          bar   = card.querySelector('.bar'),
-          fill  = card.querySelector('.fill'),
-          knob  = card.querySelector('.knob'),
-          cur   = card.querySelector('.cur'),
-          dur   = card.querySelector('.dur'),
-          times = card.querySelector('.times');
+      const audio = card.querySelector('audio'),
+            btn   = card.querySelector('.play'),
+            bar   = card.querySelector('.bar'),
+            fill  = card.querySelector('.fill'),
+            knob  = card.querySelector('.knob'),
+            cur   = card.querySelector('.cur'),
+            dur   = card.querySelector('.dur'),
+            times = card.querySelector('.times');
 
-    audio.addEventListener('loadedmetadata', () => dur.textContent = fmt(audio.duration));
-
-    // audio not rendered yet — say so instead of failing silently
-    audio.addEventListener('error', () => {
-      btn.disabled = true;
-      times.innerHTML = '<span class="missing">audio not generated yet</span>';
+      audio.addEventListener('loadedmetadata', () => dur.textContent = fmt(audio.duration));
+      audio.addEventListener('error', () => {
+        btn.disabled = true;
+        times.innerHTML = '<span class="missing">audio not generated yet</span>';
+      });
+      audio.addEventListener('timeupdate', () => {
+        const p = audio.duration ? (audio.currentTime/audio.duration)*100 : 0;
+        fill.style.width = p+'%'; knob.style.left = p+'%';
+        cur.textContent = fmt(audio.currentTime);
+      });
+      const stop = () => { btn.classList.remove('is-playing'); card.classList.remove('is-playing'); };
+      audio.addEventListener('ended', stop);
+      audio.addEventListener('pause', stop);
+      btn.addEventListener('click', () => {
+        if (audio.paused) {
+          if (current && current !== audio) current.pause();
+          current = audio;
+          audio.play();
+          btn.classList.add('is-playing');
+          card.classList.add('is-playing');
+        } else {
+          audio.pause();
+        }
+      });
+      bar.addEventListener('click', e => {
+        const r = bar.getBoundingClientRect();
+        const p = Math.min(Math.max((e.clientX - r.left)/r.width, 0), 1);
+        if (audio.duration) audio.currentTime = p * audio.duration;
+      });
     });
-
-    audio.addEventListener('timeupdate', () => {
-      const p = audio.duration ? (audio.currentTime/audio.duration)*100 : 0;
-      fill.style.width = p+'%'; knob.style.left = p+'%';
-      cur.textContent = fmt(audio.currentTime);
-    });
-
-    const stop = () => { btn.classList.remove('is-playing'); card.classList.remove('is-playing'); };
-    audio.addEventListener('ended', stop);
-    audio.addEventListener('pause', stop);
-
-    btn.addEventListener('click', () => {
-      if (audio.paused) {
-        if (current && current !== audio) current.pause();
-        current = audio;
-        audio.play();
-        btn.classList.add('is-playing');
-        card.classList.add('is-playing');
-      } else {
-        audio.pause();
-      }
-    });
-
-    bar.addEventListener('click', e => {
-      const r = bar.getBoundingClientRect();
-      const p = Math.min(Math.max((e.clientX - r.left)/r.width, 0), 1);
-      if (audio.duration) audio.currentTime = p * audio.duration;
-    });
-  });
+  }
 </script>
 </body>
 </html>
